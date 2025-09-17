@@ -12,11 +12,12 @@ Este projeto tem como objetivo detectar falhas em máquinas industriais e, quand
 ## 1. Pipeline de Modelagem
 
 ```mermaid
-flowchart LR
-  A[Dataset Original] --> B[Balanceamento (SMOTE) e Padronização]
-  B --> C[Modelo 1: Detecção de Falhas (Stacking)]
-  C -->|Se falha| D[Modelo 2: Classificação do Tipo de Falha]
-  D --> E[Avaliação e Visualização Final]
+flowchart TD
+  A[Carregamento da base de dados] --> B[Analise exploratoria]
+  B --> C[Balanceamento SMOTE e Padronizacao]
+  C --> D[Modelo 1 - Deteccao de Falhas com Stacking]
+  D -->|Se falha detectada| E[Modelo 2 - Classificacao do Tipo de Falha]
+  E --> F[Avaliacao final e interpretacao]
 ```
 
 ### Detalhes do Modelo 1 (Falha ou Não)
